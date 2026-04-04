@@ -1,0 +1,51 @@
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+  
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-xl font-bold text-gray-800">Data Mahasiswa</h2>
+    <a href="/mahasiswa/create" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-sm transition font-medium shadow-sm">
+      + Tambah
+    </a>
+  </div>
+
+  <% if (success) { %>
+    <div class="bg-green-500 text-white px-4 py-3 rounded-lg mb-4 text-sm font-medium">
+      <%= success %>
+    </div>
+  <% } %>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="bg-gray-100/50">
+          <th class="p-4 font-semibold text-sm text-gray-700 border-b w-16">No</th>
+          <th class="p-4 font-semibold text-sm text-gray-700 border-b">Nama</th>
+          <th class="p-4 font-semibold text-sm text-gray-700 border-b">NIM</th>
+          <th class="p-4 font-semibold text-sm text-gray-700 border-b text-center w-40">Aksi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (mahasiswa && mahasiswa.length > 0) { %>
+          <% mahasiswa.forEach((mhs, index) => { %>
+          <tr class="border-b hover:bg-gray-50 transition">
+            <td class="p-4 text-gray-600 text-sm"><%= index + 1 %></td>
+            <td class="p-4 text-gray-800 text-sm font-medium"><%= mhs.nama %></td>
+            <td class="p-4 text-gray-600 text-sm"><%= mhs.nim %></td>
+            <td class="p-4 flex gap-4 justify-center items-center">
+              <a href="/mahasiswa/edit/<%= mhs.id %>" class="text-yellow-500 hover:text-yellow-600 font-medium text-sm transition">
+                Edit
+              </a>
+              <a href="/mahasiswa/delete/<%= mhs.id %>" class="text-red-500 hover:text-red-600 font-medium text-sm transition" onclick="return confirm('Yakin ingin menghapus data?')">
+                Hapus
+              </a>
+            </td>
+          </tr>
+          <% }) %>
+        <% } else { %>
+          <tr>
+            <td colspan="4" class="p-8 text-center text-gray-500 text-sm">Belum ada data mahasiswa</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>

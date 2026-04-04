@@ -1,0 +1,48 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+    <h3 class="text-gray-500 text-sm font-medium mb-2">Total Mahasiswa</h3>
+    <p class="text-3xl font-bold text-blue-600"><%= totalMahasiswa %></p>
+  </div>
+  
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+    <h3 class="text-gray-500 text-sm font-medium mb-2">Total Dosen</h3>
+    <p class="text-3xl font-bold text-green-500">35</p>
+  </div>
+  
+  <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+    <h3 class="text-gray-500 text-sm font-medium mb-2">Total Matkul</h3>
+    <p class="text-3xl font-bold text-purple-600">50</p>
+  </div>
+</div>
+
+<div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+  <div class="p-5 border-b border-gray-100">
+    <h3 class="font-bold text-gray-800">Data Mahasiswa</h3>
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-left text-sm">
+      <thead>
+        <tr class="bg-gray-200 text-gray-700">
+          <th class="p-4 font-semibold w-16">No</th>
+          <th class="p-4 font-semibold">Nama</th>
+          <th class="p-4 font-semibold">NIM</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (mahasiswa && mahasiswa.length > 0) { %>
+          <% mahasiswa.forEach((mhs, index) => { %>
+            <tr class="border-b border-gray-50 hover:bg-gray-50">
+              <td class="p-4"><%= index + 1 %></td>
+              <td class="p-4 text-gray-800"><%= mhs.nama %></td>
+              <td class="p-4 text-gray-600"><%= mhs.nim %></td>
+            </tr>
+          <% }); %>
+        <% } else { %>
+          <tr>
+            <td colspan="3" class="p-4 text-center text-gray-500">Belum ada data mahasiswa</td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</div>
